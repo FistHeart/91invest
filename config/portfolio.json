@@ -1,0 +1,68 @@
+{
+  "model_name": "91_Investment_Model_Precise",
+  "version": "2026.1.2",
+  "total_budget_cny": 500000,
+  "macro_context_2026": {
+    "domestic_interest_rate": "< 1.0%",
+    "usd_cny_exchange_rate": "< 6.8 (Strong CNY)",
+    "fed_funds_rate": "3.5% - 3.75% (Hawk Hold)"
+  },
+  "allocation": {
+    "core_global_base_90": {
+      "total_budget_cny": 450000,
+      "allocation_ratio": 0.90,
+      "engines": {
+        "slow_track_3y": {
+          "weight_in_base": 0.35,
+          "target_amount_cny": 157500,
+          "rebalance_frequency": "Monthly",
+          "description": "用长期时间红利平摊海外高位估值风险",
+          "assets": [
+            {"ticker": "159655", "name": "标普500ETF", "weight_in_engine": 0.50, "total_portfolio_weight": 0.1575, "amount_cny": 78750, "market": "SZSE"},
+            {"ticker": "159696", "name": "纳指100ETF", "weight_in_engine": 0.50, "total_portfolio_weight": 0.1575, "amount_cny": 78750, "market": "SZSE"}
+          ]
+        },
+        "fast_track_1y": {
+          "weight_in_base": 0.65,
+          "target_amount_cny": 292500,
+          "rebalance_frequency": "Bi-weekly",
+          "description": "趁国内低利率与加密震荡期快速积攒廉价防御与弹性筹码",
+          "assets": [
+            {"ticker": "159307", "name": "红利低波100", "weight_in_engine": 0.40, "total_portfolio_weight": 0.2340, "amount_cny": 117000, "market": "SZSE", "role": "境内高股息核心底盘"},
+            {"ticker": "513260", "name": "恒生科技ETF", "weight_in_engine": 0.20, "total_portfolio_weight": 0.1170, "amount_cny": 58500, "market": "SSE", "role": "弹性港股科技洼地"},
+            {"ticker": "513000", "name": "日经225ETF", "weight_in_engine": 0.10, "total_portfolio_weight": 0.0585, "amount_cny": 29250, "market": "SSE", "role": "境外区域分散配置"},
+            {"ticker": "518850", "name": "实物黄金ETF", "weight_in_engine": 0.15, "total_portfolio_weight": 0.08775, "amount_cny": 43875, "market": "SSE", "role": "地缘防弹衣避险资产"},
+            {
+              "ticker": "BTC",
+              "name": "数字黄金 BTC",
+              "weight_in_engine": 0.15,
+              "total_portfolio_weight": 0.08775,
+              "amount_cny": 43875,
+              "market": "CRYPTO",
+              "role": "数字稀缺非对称期权",
+              "execution": {
+                "strategy": "Daily DCA",
+                "amount_usd": 25.50,
+                "cold_wallet_threshold_usd": 2000.00
+              }
+            }
+          ]
+        }
+      }
+    },
+    "satellite_quant_10": {
+      "total_budget_cny": 50000,
+      "allocation_ratio": 0.10,
+      "strategy_type": "Alpha / Grid / Hedging",
+      "risk_management": {
+        "hard_stop_loss_per_strategy": "10% - 15%",
+        "unleveraged_rule": "Strictly no unhedged naked derivatives",
+        "capital_isolation": "Iron-curtain isolation. No capital injection from base allowed."
+      }
+    }
+  },
+  "execution_infrastructure": {
+    "fee_channel": "万一免五且0.01元起收 (Zero Friction)",
+    "security_protocol": "Hardware Cold Wallet Isolation upon reaching $2000"
+  }
+}
